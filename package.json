@@ -1,0 +1,55 @@
+{
+  "name": "level7decor-backend",
+  "version": "1.0.0",
+  "description": "Interior Project Management System Backend",
+  "main": "electron.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "package": "pkg . --out-path dist",
+    "electron": "electron .",
+    "electron:build": "npm run build:frontend && electron-builder",
+    "build:frontend": "cd ../frontend && npm ci && npm run build"
+  },
+  "keywords": ["express", "mongodb", "jwt", "interior"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "dotenv": "^16.0.3",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20",
+    "pkg": "^5.8.0",
+    "electron": "^26.0.0",
+    "electron-builder": "^23.6.0"
+  },
+  "pkg": {
+    "scripts": "server.js",
+    "assets": ["../frontend/build/**/*"],
+    "targets": ["node18-win-x64"],
+    "outputPath": "dist"
+  },
+  "build": {
+    "appId": "com.level7decor.app",
+    "productName": "Level7Decor",
+    "files": [
+      "**/*",
+      "../frontend/build/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "extraResources": [
+      "frontend/build/**/*"
+    ],
+    "npmRebuild": false
+  }
+}
